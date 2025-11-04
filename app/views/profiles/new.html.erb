@@ -1,0 +1,33 @@
+<h1>New Profile</h1>
+
+<%= form_with model: @profile, local: true do |form| %>
+  <% if @profile.errors.any? %>
+    <div style="color: red">
+      <ul>
+        <% @profile.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </p>
+
+  <p>
+    <%= form.label :avatar %><br>
+    <%= form.file_field :avatar, accept: "image/*", onchange: "previewImage(event)" %><br>
+    <img id="preview" style="max-width: 150px; margin-top: 10px;" />
+  </p>
+
+  <%= form.submit "Create Profile" %>
+<% end %>
+
+<script>
+  function previewImage(event) {
+    const output = document.getElementById('preview');
+    output.src = URL.createObjectURL(event.target.files[0]);
+  }
+</script>

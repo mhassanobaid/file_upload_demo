@@ -1,0 +1,19 @@
+<h1>Profiles</h1>
+
+<%= link_to "New Profile", new_profile_path %>
+
+<ul>
+<% Rails.logger.info "Profiles Data: #{@profiles.inspect}" %>
+
+  <% @profiles.each do |profile| %>
+    <li>
+          <%= link_to profile.name, profile_path(profile) %><br>
+
+      <% if profile.avatar.attached? %>
+        <%= image_tag profile.avatar.variant(resize_to_limit: [150, 150]) %>
+      <% else %>
+        No Avatar
+      <% end %>
+    </li>
+  <% end %>
+</ul>
